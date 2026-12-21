@@ -692,8 +692,8 @@ h1 + .course-meta {
     margin: 1.5rem 0 0;
 }
 
-footer a.pill:link,
-footer a.pill:visited {
+a.pill:link,
+a.pill:visited {
     display: inline-block;
     padding: 0.35rem 0.9rem;
     border: 1px solid var(--ifal-green);
@@ -704,10 +704,85 @@ footer a.pill:visited {
     transition: background 0.2s ease, color 0.2s ease;
 }
 
-footer a.pill:hover {
+a.pill:hover {
     background: var(--ifal-green);
     color: #fff;
     border-color: var(--ifal-green);
+}
+
+/* Course page: sticky section menu with anchors */
+html:has(.course-nav) {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:has(.course-nav) {
+        scroll-behavior: auto;
+    }
+}
+
+.course-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    gap: 1.4rem;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 0.85rem max(1rem, calc(50% - 14rem));
+    background: rgba(248, 251, 248, 0.92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+}
+
+.course-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.course-nav a,
+.course-nav a:link,
+.course-nav a:visited {
+    flex-shrink: 0;
+    font-size: 0.92rem;
+    color: var(--text);
+    border-bottom: 2px solid transparent;
+    padding-bottom: 0.15rem;
+}
+
+.course-nav a:hover {
+    color: var(--ifal-green-dark);
+    border-bottom-color: var(--border);
+}
+
+.course-nav a.back,
+.course-nav a.back:link,
+.course-nav a.back:visited {
+    color: var(--muted);
+}
+
+.course-nav a.is-active,
+.course-nav a.is-active:link,
+.course-nav a.is-active:visited {
+    color: var(--ifal-green-dark);
+    border-bottom-color: var(--ifal-green);
+}
+
+.course-section {
+    scroll-margin-top: 2.5rem;
+}
+
+.course-section h3 {
+    margin-top: 1.75rem;
+}
+
+.course-section h2 {
+    font-size: 2rem;
+}
+
+.course-section > p:first-of-type.course-meta {
+    margin-top: 0;
 }
 
 .unit-list {
