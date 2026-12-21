@@ -785,6 +785,41 @@ html:has(.course-nav) {
     margin-top: 0;
 }
 
+/* Menu pinned to the top of the viewport from the first paint */
+.course-nav--top {
+    position: fixed;
+    left: 0;
+    right: 0;
+}
+
+.course-nav--top ~ footer .course-section {
+    scroll-margin-top: 4rem;
+}
+
+/* Hero with a long description */
+.course-hero > article {
+    padding-top: 3.5rem;
+    box-sizing: border-box;
+}
+
+.course-hero .tagline {
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+.course-hero .subtitle {
+    margin-block: 0.8rem;
+}
+
+/* When the hero text would not fit in the viewport, let it scroll away
+   with the page instead of being clipped. */
+@media (max-height: 46rem), (max-width: 36rem) {
+    .course-hero > article > div {
+        position: relative;
+        margin-block: 1rem;
+    }
+}
+
 .unit-list {
     counter-reset: none;
     margin: 1rem 0 0;
