@@ -17,3 +17,29 @@ if (location.hash) {
 		target.scrollIntoView();
 	}
 }
+
+// Highlights the link of the section currently in view in the course
+// page's sticky menu (.course-nav).
+(function () {
+	var nav = document.querySelector(".course-nav");
+	if (!nav || !("IntersectionObserver" in window)) return;
+	var links = {};
+	nav.querySelectorAll('a[href^="#"]').forEach(function (a) {
+		links[a.getAttribute("href").slice(1)] = a;
+	});
+	var observer = new IntersectionObserver(function (entries) {
+		entries.forEach(function (entry) {
+			if (!entry.isIntersecting) return;
+			var active = links[entry.target.id];
+			if (!active) return;
+			nav.querySelectorAll(".is-active").forEach(function (el) { el.classList.remove("is-active"); });
+			active.classList.add("is-active");
+			// Keep the active item visible inside the horizontally scrolling menu.
+			nav.scrollTo({ left: active.offsetLeft - nav.clientWidth / 3, behavior: "smooth" });
+		});
+	}, { rootMargin: "-20% 0px -70% 0px" });
+	Object.keys(links).forEach(function (id) {
+		var section = document.getElementById(id);
+		if (section) observer.observe(section);
+	});
+})();
