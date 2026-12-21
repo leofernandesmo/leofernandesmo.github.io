@@ -43,3 +43,21 @@ if (location.hash) {
 		if (section) observer.observe(section);
 	});
 })();
+
+// Course page hero: keep it fixed (fading as the content scrolls over it)
+// only when its text fits the viewport; otherwise let it scroll with the
+// page so nothing is clipped.
+(function () {
+	var hero = document.querySelector(".course-hero");
+	var box = hero && hero.querySelector("article > div");
+	if (!box) return;
+	function update() {
+		// 7rem of room for the fixed menu and breathing space.
+		var needed = box.offsetHeight + 7 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+		hero.classList.toggle("is-scrolling", needed > window.innerHeight);
+	}
+	update();
+	window.addEventListener("resize", update);
+	window.addEventListener("load", update);
+	if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+})();

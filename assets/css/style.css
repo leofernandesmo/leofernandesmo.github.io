@@ -814,10 +814,40 @@ html:has(.course-nav) {
 /* When the hero text would not fit in the viewport, let it scroll away
    with the page instead of being clipped. */
 @media (max-height: 46rem), (max-width: 36rem) {
+    header.course-hero {
+        min-height: 0;
+        background: #F8FBF8;
+    }
+    .course-hero > article {
+        min-height: 0;
+        margin-bottom: 0;
+        padding-bottom: 2rem;
+        mix-blend-mode: normal;
+    }
     .course-hero > article > div {
         position: relative;
         margin-block: 1rem;
     }
+}
+
+/* Set by main.js when the measured hero text does not fit the viewport.
+   The colour-blend trick of the fixed hero would wash out the text near
+   the bottom, so use plain dark text on the page background instead. */
+header.course-hero.is-scrolling {
+    min-height: 0;
+    background: #F8FBF8;
+}
+
+.course-hero.is-scrolling > article {
+    min-height: 0;
+    margin-bottom: 0;
+    padding-bottom: 2rem;
+    mix-blend-mode: normal;
+}
+
+.course-hero.is-scrolling > article > div {
+    position: relative;
+    margin-block: 1rem;
 }
 
 .unit-list {
