@@ -1,0 +1,398 @@
+<!DOCTYPE HTML>
+<html lang="en-US">
+
+<head>
+
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+    <title>Software Architecture — Leo Fernandes</title>
+
+    <meta http-equiv="content-language" content="en-us">
+    <meta name="description" content="Software Architecture (ARQSW): architecture studied through seven real large-scale systems, each paired with an open-source twin, descending from business context to code. B.Sc. in Information Systems, IFAL Maceió.">
+
+    <link rel="preload"
+          href="../../assets/fonts/Grand-Regular-2022-01-30.woff2"
+          as="font"
+          type="font/woff2"
+          crossorigin>
+
+    <link rel="preload"
+          href="../../assets/fonts/Grand-Medium-2022-01-30.woff2"
+          as="font"
+          type="font/woff2"
+          crossorigin>
+
+    <link rel="stylesheet"
+          href="../../assets/css/style.css">
+
+</head>
+
+<body>
+
+<nav class="course-nav course-nav--top" aria-label="Sections of this page">
+    <a class="back" href="../teaching.html">← Teaching</a>
+        <a href="#descricao">Descrição</a>
+        <a href="#capitulos">Capítulos</a>
+        <a href="#horarios">Horários</a>
+        <a href="#equipe">Equipe</a>
+        <a href="#calendario">Calendário</a>
+        <a href="#pre-requisitos">Pré-requisitos</a>
+        <a href="#leitura">Leitura</a>
+        <a href="#atendimento">Atendimento</a>
+        <a href="#colaboracao">Colaboração</a>
+        <a href="#avaliacao">Avaliação</a>
+        <a href="#ofertas">Ofertas</a>
+</nav>
+
+<!-- ── HERO: stays fixed while the content scrolls over it ── -->
+<header class="course-hero">
+    <article>
+        <div>
+
+            <h1>Software Architecture</h1>
+
+            <p class="subtitle">
+                <em>From business to code</em> · B.Sc. in Information
+                Systems, IFAL Maceió · 2027.1
+            </p>
+
+            <p class="tagline">
+                Software architecture studied through real, large-scale
+                systems. The course follows seven systems from start to
+                finish; each is a pair, a widely known closed-source system
+                and an open-source &ldquo;twin&rdquo; of comparable
+                architecture whose code students read: Mastodon, Mattermost,
+                PeerTube, Nextcloud, Saleor, ThingsBoard and PX4 Autopilot.
+                The analysis descends through four altitudes, following the
+                C4 model: 100,000 ft (business context and requirements),
+                50,000 ft (containers and deployment), 10,000 ft (components
+                and communication) and ground level (code), ending with a
+                verification climb back up. Foundations cover quality
+                attributes, design principles and patterns, layered,
+                hexagonal, onion and clean architectures, Domain-Driven
+                Design and architectural decisions; the final chapter covers
+                the choice of architecture styles and evolutionary
+                architecture. Hands-on activities are in Java 17 with
+                automatic grading of compilation, behavior (JUnit) and
+                architecture (ArchUnit fitness functions). The main
+                reference is Richards and Ford, <em>Fundamentals of Software
+                Architecture</em>.
+            </p>
+
+            <div class="quick-links">
+                <a class="pill" href="https://arqsw-ifal.github.io/arqsw-material/" target="_blank" rel="noopener">Course material ↗</a>
+                <a class="pill" href="https://arqsw-ifal.github.io/arqsw-material/slides/" target="_blank" rel="noopener">Slides ↗</a>
+                <a class="pill" href="https://github.com/arqsw-ifal/arqsw-material" target="_blank" rel="noopener">Repository ↗</a>
+            </div>
+
+            <p class="course-meta">
+                The content below is in Brazilian Portuguese (pt-BR).
+            </p>
+
+        </div>
+    </article>
+</header>
+
+<footer>
+
+    <section id="descricao" class="course-section" lang="pt-BR">
+
+        <h2>Descrição da disciplina</h2>
+
+        <p class="course-meta">Arquitetura de Software (ARQSW) · Um voo do negócio ao código</p>
+
+        <h3>Visão Geral</h3>
+
+        <p>
+            A disciplina trata a arquitetura de software a partir da análise de
+            sistemas reais de grande porte. Os conceitos (atributos de
+            qualidade, estilos, padrões, contextos delimitados e decisões) só
+            são plenamente compreendidos quando observados em sistemas
+            concretos, com sua história, suas restrições e suas imperfeições.
+            Por isso, o curso acompanha sete sistemas do início ao fim. Cada um
+            é um par: um sistema amplamente conhecido, de código fechado, e um
+            sistema de código aberto de arquitetura comparável, o seu
+            &ldquo;gêmeo&rdquo;. O sistema conhecido fornece o problema, a
+            escala e a motivação; o gêmeo permite estender a análise até o
+            código-fonte.
+        </p>
+
+        <h3>Objetivo geral</h3>
+
+        <p>
+            Compreender os conceitos de arquitetura de software observando-os em
+            sistemas reais, do negócio ao código, e saber justificar a escolha
+            de estilos e decisões arquiteturais a partir das características
+            prioritárias de um sistema.
+        </p>
+
+        <h3>Método: quatro altitudes</h3>
+
+        <p>
+            A análise desce por quatro níveis de abstração, as
+            <em>altitudes</em>, que correspondem aos quatro níveis do modelo C4.
+            Cada capítulo percorre os sete sistemas em uma altitude.
+        </p>
+
+        <ul class="topic-list">
+            <li><strong>100.000 pés (contexto):</strong> o problema, os usuários, o ecossistema e as restrições.</li>
+            <li><strong>50.000 pés (containers):</strong> unidades de execução e de dados, comunicação e implantação.</li>
+            <li><strong>10.000 pés (componentes):</strong> a organização interna de cada container.</li>
+            <li><strong>Solo (código):</strong> classes, interfaces e funções, onde cada decisão se materializa.</li>
+        </ul>
+
+        <p>
+            A descida termina com uma <em>subida de verificação</em>: a partir de
+            um trecho de código real, percorrem-se as altitudes no sentido
+            inverso, perguntando que componente o código realiza, que decisão o
+            componente concretiza e que característica arquitetural a decisão
+            protege.
+        </p>
+
+        <h3>Os sete sistemas</h3>
+
+        <ul class="topic-list">
+            <li>Twitter/X: <strong>Mastodon</strong></li>
+            <li>Slack e WhatsApp: <strong>Mattermost</strong></li>
+            <li>YouTube e Netflix: <strong>PeerTube</strong></li>
+            <li>Dropbox e Google Drive: <strong>Nextcloud</strong></li>
+            <li>Mercado Livre e Amazon: <strong>Saleor</strong></li>
+            <li>AWS IoT: <strong>ThingsBoard</strong></li>
+            <li>DJI: <strong>PX4 Autopilot</strong></li>
+        </ul>
+
+        <h3>Atividades práticas</h3>
+
+        <p>
+            As atividades de programação são escritas em Java 17 e corrigidas
+            automaticamente. A avaliação considera três dimensões: compilação,
+            comportamento (testes JUnit) e arquitetura. A dimensão
+            arquitetural é verificada por funções de aptidão (<em>fitness
+            functions</em>), testes escritos com a biblioteca ArchUnit que
+            confirmam o respeito às camadas, a ausência de ciclos e a
+            inexistência de dependências proibidas.
+        </p>
+
+    </section>
+
+    <section id="capitulos" class="course-section" lang="pt-BR">
+
+        <h2>Capítulos</h2>
+
+        <p>
+            O material é um livro online, com um capítulo por altitude, mais
+            apêndices de aprofundamento. Os slides dos demais capítulos serão
+            publicados ao longo do semestre.
+        </p>
+
+        <ol class="unit-list">
+            <li>
+                <span class="unit-num">1</span>
+                <span class="unit-title">Fundamentos da arquitetura de software</span>
+                <span class="unit-topics">Definições, arquitetura de sistemas, descrição de arquiteturas, atributos de qualidade, princípios e padrões de projeto, arquiteturas em camadas, hexagonal, cebola e limpa, Domain-Driven Design, decisões arquiteturais e o método das altitudes.</span>
+                <span class="unit-links"><a href="https://arqsw-ifal.github.io/arqsw-material/capitulo-1-fundamentos/" target="_blank" rel="noopener">Texto ↗</a> · <a href="https://arqsw-ifal.github.io/arqsw-material/slides/capitulo-1/" target="_blank" rel="noopener">Slides ↗</a></span>
+            </li>
+            <li>
+                <span class="unit-num">2</span>
+                <span class="unit-title">As sete aplicações</span>
+                <span class="unit-topics">Os sistemas reais, seus gêmeos de código aberto e a ficha kata de cada um.</span>
+                <span class="unit-links"><a href="https://arqsw-ifal.github.io/arqsw-material/capitulo-2-aplicacoes/" target="_blank" rel="noopener">Texto ↗</a></span>
+            </li>
+            <li>
+                <span class="unit-num">3</span>
+                <span class="unit-title">100.000 pés: requisitos e contexto</span>
+                <span class="unit-topics">A conversa com o cliente e o diagrama de contexto que evolui.</span>
+                <span class="unit-links"><a href="https://arqsw-ifal.github.io/arqsw-material/capitulo-3-100-mil-pes/" target="_blank" rel="noopener">Texto ↗</a></span>
+            </li>
+            <li>
+                <span class="unit-num">4</span>
+                <span class="unit-title">50.000 pés: containers e implantação</span>
+                <span class="unit-topics">Onde e como cada sistema executa, e por quê.</span>
+                <span class="unit-links"><a href="https://arqsw-ifal.github.io/arqsw-material/capitulo-4-50-mil-pes/" target="_blank" rel="noopener">Texto ↗</a></span>
+            </li>
+            <li>
+                <span class="unit-num">5</span>
+                <span class="unit-title">10.000 pés: componentes e comunicação</span>
+                <span class="unit-topics">Componentes e comunicação pelas lentes da arquitetura limpa, de Fowler e do DDD.</span>
+                <span class="unit-links"><a href="https://arqsw-ifal.github.io/arqsw-material/capitulo-5-10-mil-pes/" target="_blank" rel="noopener">Texto ↗</a></span>
+            </li>
+            <li>
+                <span class="unit-num">6</span>
+                <span class="unit-title">Solo: o código</span>
+                <span class="unit-topics">Modelo de domínio, DDD tático, padrões de projeto e a subida de verificação.</span>
+                <span class="unit-links"><a href="https://arqsw-ifal.github.io/arqsw-material/capitulo-6-solo/" target="_blank" rel="noopener">Texto ↗</a></span>
+            </li>
+            <li>
+                <span class="unit-num">7</span>
+                <span class="unit-title">Síntese: escolha de estilos e arquitetura evolutiva</span>
+                <span class="unit-topics">Escolha de estilos, avaliação de arquiteturas e arquitetura evolutiva.</span>
+                <span class="unit-links"><a href="https://arqsw-ifal.github.io/arqsw-material/capitulo-7-sintese/" target="_blank" rel="noopener">Texto ↗</a></span>
+            </li>
+            <li>
+                <span class="unit-num">A</span>
+                <span class="unit-title">Apêndice A: O modelo C4 e as altitudes</span>
+                <span class="unit-topics">O modelo C4 e as quatro altitudes de análise.</span>
+                <span class="unit-links"><a href="https://arqsw-ifal.github.io/arqsw-material/apendice-a-c4/" target="_blank" rel="noopener">Texto ↗</a></span>
+            </li>
+            <li>
+                <span class="unit-num">B</span>
+                <span class="unit-title">Apêndice B: Registro de decisão arquitetural (ADR)</span>
+                <span class="unit-topics">Como registrar decisões arquiteturais.</span>
+                <span class="unit-links"><a href="https://arqsw-ifal.github.io/arqsw-material/apendice-b-adr/" target="_blank" rel="noopener">Texto ↗</a></span>
+            </li>
+            <li>
+                <span class="unit-num">C</span>
+                <span class="unit-title">Apêndice C: Explorando código legado</span>
+                <span class="unit-topics">Como explorar código legado.</span>
+                <span class="unit-links"><a href="https://arqsw-ifal.github.io/arqsw-material/apendice-c-codigo-legado/" target="_blank" rel="noopener">Texto ↗</a></span>
+            </li>
+            <li>
+                <span class="unit-num">D</span>
+                <span class="unit-title">Apêndice D: Características, estilos e decisões</span>
+                <span class="unit-topics">Características arquiteturais, estilos e decisões.</span>
+                <span class="unit-links"><a href="https://arqsw-ifal.github.io/arqsw-material/apendice-d-caracteristicas-estilos-decisoes/" target="_blank" rel="noopener">Texto ↗</a></span>
+            </li>
+            <li>
+                <span class="unit-num">E</span>
+                <span class="unit-title">Apêndice E: Modularidade e padrões de aplicação</span>
+                <span class="unit-topics">Modularidade, padrões de aplicação e governança arquitetural.</span>
+                <span class="unit-links"><a href="https://arqsw-ifal.github.io/arqsw-material/apendice-e-modularidade-padroes-de-aplicacao/" target="_blank" rel="noopener">Texto ↗</a></span>
+            </li>
+            <li>
+                <span class="unit-num">F</span>
+                <span class="unit-title">Apêndice F: Sistemas em escala</span>
+                <span class="unit-topics">Blocos de construção de sistemas em escala e um voo de instrução.</span>
+                <span class="unit-links"><a href="https://arqsw-ifal.github.io/arqsw-material/apendice-f-sistemas-em-escala/" target="_blank" rel="noopener">Texto ↗</a></span>
+            </li>
+        </ol>
+
+    </section>
+
+    <section id="horarios" class="course-section" lang="pt-BR">
+
+        <h2>Horários das aulas</h2>
+
+        <p>
+            Os horários da oferta 2027.1 serão informados aqui.
+        </p>
+
+    </section>
+
+    <section id="equipe" class="course-section" lang="pt-BR">
+
+        <h2>Equipe</h2>
+
+        <div class="instructor">
+
+            <div>
+                <p class="instructor-name">Prof. Leo Fernandes, PhD</p>
+                <p class="instructor-role">Instrutor</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="calendario" class="course-section" lang="pt-BR">
+
+        <h2>Calendário do semestre</h2>
+
+        <p>
+            O calendário com aulas, avaliações e entregas será publicado aqui a cada semestre.
+        </p>
+
+    </section>
+
+    <section id="pre-requisitos" class="course-section" lang="pt-BR">
+
+        <h2>Pré-requisitos</h2>
+
+        <p>
+            Os pré-requisitos desta disciplina serão informados aqui.
+        </p>
+
+    </section>
+
+    <section id="leitura" class="course-section" lang="pt-BR">
+
+        <h2>Material de leitura</h2>
+
+        <ul class="topic-list">
+            <li><a href="https://arqsw-ifal.github.io/arqsw-material/" target="_blank" rel="noopener">Material da disciplina</a> (livro online com os capítulos e apêndices)</li>
+            <li><a href="https://arqsw-ifal.github.io/arqsw-material/slides/" target="_blank" rel="noopener">Slides</a></li>
+            <li><a href="https://arqsw-ifal.github.io/arqsw-material/glossario/" target="_blank" rel="noopener">Glossário</a> e <a href="https://arqsw-ifal.github.io/arqsw-material/referencias/" target="_blank" rel="noopener">Referências</a></li>
+            <li><a href="https://github.com/arqsw-ifal/arqsw-material" target="_blank" rel="noopener">Repositório do material</a> (erratas e sugestões por <em>issue</em> ou <em>pull request</em>)</li>
+        </ul>
+
+        <h3>Bibliografia</h3>
+
+        <ul class="topic-list">
+            <li><strong>Referência principal:</strong> Richards e Ford, <em>Fundamentals of Software Architecture: An Engineering Approach</em> (2020).</li>
+            <li><strong>Sistemas em escala:</strong> Xu, <em>System Design Interview: An Insider's Guide</em> (2020).</li>
+            <li><strong>Vocabulário e currículo:</strong> Washizaki (ed.), <em>SWEBOK Guide, versão 4.0</em> (2024).</li>
+            <li><strong>Domínio e padrões:</strong> Evans, <em>Domain-Driven Design</em> (2003); Fowler, <em>Patterns of Enterprise Application Architecture</em> (2002); Gamma et al., <em>Design Patterns</em> (1994); e, em português, Shvets, <em>Mergulho nos padrões de projeto</em> (2022).</li>
+        </ul>
+
+        <p>
+            A lista completa e o mapa entre obras e capítulos estão na página de
+            <a href="https://arqsw-ifal.github.io/arqsw-material/referencias/" target="_blank" rel="noopener">Referências</a>.
+        </p>
+
+    </section>
+
+    <section id="atendimento" class="course-section" lang="pt-BR">
+
+        <h2>Horário de atendimento</h2>
+
+        <p>
+            O horário de atendimento (plantão de dúvidas) será informado aqui.
+        </p>
+
+    </section>
+
+    <section id="colaboracao" class="course-section" lang="pt-BR">
+
+        <h2>Política de colaboração</h2>
+
+        <p>
+            A política de colaboração desta disciplina será informada aqui.
+        </p>
+
+    </section>
+
+    <section id="avaliacao" class="course-section" lang="pt-BR">
+
+        <h2>Orientações para os trabalhos, provas e notas</h2>
+
+        <p>
+            Os critérios de avaliação, pesos, formato das provas e a política de notas serão detalhados aqui.
+        </p>
+
+    </section>
+
+    <section id="ofertas" class="course-section" lang="pt-BR">
+
+        <h2>Ofertas</h2>
+
+        <p>
+            <strong>2027.1</strong>: oferta prevista. Os links para cada ano/semestre em que a disciplina for ofertada serão adicionados aqui.
+        </p>
+
+    </section>
+
+    <section class="course-section">
+
+        <p>
+            <a href="../teaching.html">← Teaching</a>
+        </p>
+
+    </section>
+
+</footer>
+
+<script src="../../assets/js/main.js" defer></script>
+
+</body>
+
+</html>
