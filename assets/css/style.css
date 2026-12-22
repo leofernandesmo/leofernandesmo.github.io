@@ -967,3 +967,79 @@ header.course-hero.is-scrolling {
     opacity: 1;
     transition: opacity 0.25s ease;
 }
+
+/* Offerings: term cards on the course page */
+.offering-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.offering-list li {
+    margin: 0;
+}
+
+.offering-list a,
+.offering-list a:link,
+.offering-list a:visited {
+    display: flex;
+    flex-direction: column;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    color: var(--text);
+    background: #F8FBF8;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.offering-list a:hover {
+    border-color: var(--ifal-green);
+    background: #fff;
+}
+
+.offering-list .term {
+    font-size: 1.4rem;
+    color: var(--ifal-green-dark);
+}
+
+.offering-list .term-status {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.offering-list .is-current a,
+.offering-list .is-current a:link,
+.offering-list .is-current a:visited {
+    border: 2px solid var(--ifal-green);
+}
+
+/* Offering (one semester) page */
+.offering-head {
+    padding-top: 5rem;
+}
+
+.offering-head h1 {
+    margin-bottom: 0.5rem;
+    font-size: clamp(2rem, 7vw, 3rem);
+    line-height: 1.1;
+}
+
+.offering-term {
+    font-size: 1.2rem;
+    color: var(--ifal-green-dark);
+}
+
+.offering-head .quick-links {
+    margin-bottom: 1.25rem;
+}
+
+a.pill.is-active,
+a.pill.is-active:link,
+a.pill.is-active:visited {
+    color: #fff;
+    background: var(--ifal-green-dark);
+    border-color: var(--ifal-green-dark);
+}
